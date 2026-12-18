@@ -6,30 +6,24 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('pokemon', function (Blueprint $table) {
             $table->id();
-            $table->unsignedInteger('pokeapi_id')->unique();
+            $table->integer('pokeapi_id')->unique();
             $table->string('name');
             $table->string('type_primary');
             $table->string('type_secondary')->nullable();
-            $table->unsignedSmallInteger('hp');
-            $table->unsignedSmallInteger('attack');
-            $table->unsignedSmallInteger('defense');
-            $table->unsignedSmallInteger('special_attack');
-            $table->unsignedSmallInteger('special_defense');
-            $table->unsignedSmallInteger('speed');
+            $table->integer('hp');
+            $table->integer('attack');
+            $table->integer('defense');
+            $table->integer('special_attack');
+            $table->integer('special_defense');
+            $table->integer('speed');
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('pokemon');
