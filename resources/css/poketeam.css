@@ -10,6 +10,10 @@ html:not(.dark) {
     --pt-blue: #2f7fd0;
     --pt-muted: #6b7186;
     --pt-page: #e6dfcf;
+    --pt-page-gradient:
+        radial-gradient(ellipse at 12% 12%, rgb(245 196 0 / 16%) 0, transparent 38%),
+        radial-gradient(ellipse at 88% 88%, rgb(47 127 208 / 12%) 0, transparent 42%),
+        linear-gradient(135deg, #fff5e0 0%, #e6dfcf 100%);
     --pt-surface: #ffffff;
     --pt-control: #ffffff;
     --pt-shadow: var(--pt-ink);
@@ -59,6 +63,10 @@ html.dark {
     --pt-blue: #78b7ff;
     --pt-muted: #c1c4cf;
     --pt-page: #12151d;
+    --pt-page-gradient:
+        radial-gradient(ellipse at 12% 12%, rgb(120 183 255 / 12%) 0, transparent 38%),
+        radial-gradient(ellipse at 88% 88%, rgb(233 75 45 / 10%) 0, transparent 42%),
+        linear-gradient(135deg, #171d2a 0%, #12151d 100%);
     --pt-surface: #242834;
     --pt-control: #303543;
     --pt-shadow: #090b10;
@@ -94,14 +102,14 @@ html.dark {
 }
 
 html {
-    background: var(--pt-page);
+    background: var(--pt-page-gradient);
 }
 
 body {
     font-family: var(--pt-font-body);
     font-weight: 600;
     color: var(--pt-ink);
-    background: var(--pt-page);
+    background: var(--pt-page-gradient);
 }
 
 h1,
@@ -121,6 +129,10 @@ body {
     padding: var(--pt-pad);
 }
 
+html body[data-scroll-locked] {
+    padding: var(--pt-pad) !important;
+}
+
 #app {
     position: relative;
     transform: translateZ(0);
@@ -135,6 +147,34 @@ body {
     border: 3px solid var(--pt-ink);
     border-radius: 14px;
     box-shadow: 0 6px 0 var(--pt-ink);
+}
+
+@media (max-width: 480px) {
+    /* Mobile */
+    body {
+        --pt-pad: 4px;
+        place-items: stretch;
+    }
+    #app {
+        height: calc(100dvh - 8px);
+        border-radius: 8px;
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        --pt-pad: clamp(6px, 1.8vw, 18px);
+    }
+    #app {
+        border-width: 2px;
+        border-radius: 12px;
+        box-shadow: 0 4px 0 var(--pt-ink);
+    }
+}
+
+body:has(#intro-heading) #app {
+    max-width: 960px;
+    height: min(640px, calc(100dvh - 2 * var(--pt-pad)));
 }
 
 #app > [data-slot='sidebar-wrapper'],
@@ -243,24 +283,24 @@ body:has(#intro-heading) #app > header {
     justify-content: space-between;
     width: 100%;
     max-width: none;
-    padding: 14px 5%;
+    padding: 16px 5%;
 
     & > p {
         display: flex;
         align-items: center;
-        gap: 8px;
-        font: 700 1.15rem var(--pt-font-head);
+        gap: 9px;
+        font: 700 1.3rem var(--pt-font-head);
     }
     & > p::before {
         content: '';
-        width: 26px;
-        height: 26px;
+        width: 30px;
+        height: 30px;
         background: var(--pt-ball) center / contain no-repeat;
     }
     & [data-slot='button'] {
-        height: 2rem;
-        padding: 0 0.9rem;
-        font-size: 0.78rem;
+        height: 2.25rem;
+        padding: 0 1rem;
+        font-size: 0.85rem;
     }
 }
 
@@ -414,19 +454,30 @@ body:has(#intro-heading) #app > footer {
 }
 
 @media (max-width: 480px) {
-    body {
-        --pt-pad: 4px;
-        place-items: stretch;
-    }
-    #app {
-        height: calc(100dvh - 8px);
-        border-radius: 8px;
-    }
     body:has(#intro-heading) #app > header {
         padding-inline: 12px;
+        flex-wrap: wrap;
+        row-gap: 4px;
     }
     body:has(#intro-heading) #app > header > p {
-        font-size: 1rem;
+        font-size: 1.08rem;
+    }
+    body:has(#intro-heading) #app > header > p::before {
+        width: 28px;
+        height: 28px;
+    }
+    body:has(#intro-heading) #app > header nav {
+        flex-basis: 100%;
+    }
+    body:has(#intro-heading) #app > header nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px;
+    }
+    body:has(#intro-heading) #app > header nav [data-slot='button'] {
+        height: 2.1rem;
+        padding-inline: 0.6rem;
+        font-size: 0.75rem;
     }
     body:has(#intro-heading) #app > main {
         padding-inline: 12px;
@@ -436,30 +487,6 @@ body:has(#intro-heading) #app > footer {
         }
         & > section:last-child ol {
             grid-template-columns: 1fr;
-        }
-    }
-}
-
-@media (max-width: 1024px) {
-    body {
-        --pt-pad: clamp(6px, 1.8vw, 18px);
-    }
-    #app {
-        border-width: 2px;
-        border-radius: 12px;
-        box-shadow: 0 4px 0 var(--pt-ink);
-    }
-}
-
-@media (min-width: 641px) and (max-width: 900px) {
-    main:not([data-slot]):has(#pokemon-search) {
-        & > section[aria-label='Pokémon list'] > ul {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-        }
-    }
-    main:not([data-slot]):has([aria-label='Team members']) {
-        & section[aria-label='Team members'] > ul {
-            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 }
@@ -527,6 +554,12 @@ body:has(#intro-heading) #app > footer {
     height: 44px;
     padding: 0 4px;
     border: 0;
+}
+
+@media (max-width: 480px) {
+    [data-slot='sidebar-inset'] {
+        margin: 4px;
+    }
 }
 
 [data-type='normal'] { --tc: #e0ddd2; } [data-type='fire'] { --tc: #ffc9a3; }
@@ -675,6 +708,34 @@ article:has(ul[aria-label='Types'] li:first-child [data-type='dark']) { --tc: #b
 article:has(ul[aria-label='Types'] li:first-child [data-type='steel']) { --tc: #cfd8e0; }
 article:has(ul[aria-label='Types'] li:first-child [data-type='fairy']) { --tc: #fbd0e6; }
 
+@media (min-width: 641px) and (max-width: 1024px) {
+    main:not([data-slot]):has(#pokemon-search)
+        > section[aria-label='Pokémon list']
+        > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main:not([data-slot]):has(#pokemon-search) ul[aria-label='Base stats'] {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    main:not([data-slot]):has(#pokemon-search) ul[aria-label='Base stats'] > li {
+        min-width: 0;
+    }
+
+    main:not([data-slot]):has(#pokemon-search) ul[aria-label='Base stats'] label {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    main:not([data-slot]):has(#pokemon-search) ul[aria-label='Base stats'] meter {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+}
+
 @media (max-width: 640px) {
     main:not([data-slot]):has(#pokemon-search) {
         padding: 2px 8px 6px;
@@ -703,6 +764,14 @@ article:has(ul[aria-label='Types'] li:first-child [data-type='fairy']) { --tc: #
             flex: 1;
             max-width: none;
         }
+    }
+}
+
+@media (max-width: 480px) {
+    main:not([data-slot]):has(#pokemon-search)
+        > section[aria-label='Pokémon list']
+        > ul {
+        grid-template-columns: 1fr;
     }
 }
 
@@ -802,13 +871,48 @@ main:not([data-slot]):has([aria-label='Team members']) {
     }
     & ul[aria-label='Base stats'] {
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4px 12px;
+        grid-template-columns: 1fr;
+        gap: 4px;
     }
     & ul[aria-label='Base stats'] label {
         gap: 4px;
         font-size: 0.6rem;
         font-weight: 800;
+    }
+}
+
+@media (min-width: 641px) and (max-width: 1024px) {
+    main:not([data-slot]):has([aria-label='Team members'])
+        ul[aria-label='Base stats'] {
+        grid-template-columns: 1fr;
+        gap: 4px;
+    }
+
+    main:not([data-slot]):has([aria-label='Team members'])
+        section[aria-label='Team members']
+        > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    main:not([data-slot]):has([aria-label='Team members'])
+        ul[aria-label='Base stats']
+        > li {
+        min-width: 0;
+    }
+
+    main:not([data-slot]):has([aria-label='Team members'])
+        ul[aria-label='Base stats']
+        label {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    main:not([data-slot]):has([aria-label='Team members'])
+        ul[aria-label='Base stats']
+        meter {
+        min-width: 0;
+        flex: 1 1 0%;
     }
 }
 
@@ -821,6 +925,35 @@ main:not([data-slot]):has([aria-label='Team members']) {
     }
     main:not([data-slot]):has(#new-team-name) > header p {
         display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    main:not([data-slot]):has([aria-label='Team members']) ul[aria-label='Base stats'] {
+        grid-template-columns: 1fr;
+    }
+
+    main:not([data-slot]):has([aria-label='Team members']) ul[aria-label='Base stats'] label {
+        width: 100%;
+        min-width: 0;
+        gap: 8px;
+    }
+
+    main:not([data-slot]):has([aria-label='Team members']) ul[aria-label='Base stats'] meter {
+        min-width: 0;
+        flex: 1 1 0%;
+    }
+}
+
+@media (max-width: 480px) {
+    main:not([data-slot]):has([aria-label='Team members'])
+        section[aria-label='Team members']
+        > ul {
+        grid-template-columns: 1fr;
+    }
+
+    main:not([data-slot]):has(#new-team-name) article > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -886,21 +1019,215 @@ input:focus-visible {
     }
 }
 
-@media (max-width: 480px) {
-    [data-slot='sidebar-inset'] {
-        margin: 4px;
+body:has(#dashboard-heading) {
+    height: 100dvh;
+    overflow: hidden;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    max-width: 68rem;
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem);
+    gap: clamp(1rem, 2vw, 1.5rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > :is(header, section, p) {
+    flex-shrink: 0;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > header {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding: clamp(1.1rem, 2.5vw, 1.75rem);
+    padding-right: clamp(4.5rem, 9vw, 6.5rem);
+    background: var(--pt-surface);
+    border: 2px solid var(--pt-ink);
+    border-radius: 12px;
+    box-shadow: var(--pt-lift);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > header::before {
+    content: 'TRAINER FIELD GUIDE';
+    color: var(--pt-red);
+    font: 800 0.68rem/1.2 var(--pt-font-body);
+    letter-spacing: 0.14em;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > header::after {
+    position: absolute;
+    top: 50%;
+    right: clamp(1rem, 3vw, 1.75rem);
+    width: clamp(2.5rem, 6vw, 3.5rem);
+    aspect-ratio: 1;
+    background: var(--pt-ball) center / contain no-repeat;
+    content: '';
+    opacity: 0.78;
+    transform: translateY(-50%);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > header h1 {
+    margin: 0;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > header p {
+    max-width: 68ch;
+    margin: 0;
+    color: var(--pt-muted);
+    font-size: clamp(0.9rem, 1.2vw, 1rem);
+    line-height: 1.65;
+    overflow-wrap: anywhere;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section {
+    --dashboard-accent: var(--pt-red);
+
+    position: relative;
+    min-width: 0;
+    gap: 1rem;
+    overflow: hidden;
+    padding: clamp(1.1rem, 2.2vw, 1.5rem);
+    background: var(--pt-surface);
+    border: 2px solid var(--pt-ink);
+    border-radius: 12px;
+    box-shadow: var(--pt-lift);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section::before {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 6px;
+    background: var(--dashboard-accent);
+    content: '';
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section[aria-labelledby='world-heading'] {
+    --dashboard-accent: var(--pt-blue);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section[aria-labelledby='battling-heading'] {
+    --dashboard-accent: var(--pt-red);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section[aria-labelledby='goal-heading'] {
+    --dashboard-accent: var(--pt-gold);
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section h2 {
+    font-family: var(--pt-font-body);
+    font-size: clamp(1.1rem, 2vw, 1.35rem);
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    line-height: 1.2;
+    overflow-wrap: anywhere;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section > ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.7rem 1rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section > ul > li {
+    min-width: 0;
+    padding: 0.7rem 0.8rem;
+    color: var(--pt-muted);
+    background: var(--pt-cream);
+    border-inline-start: 3px solid var(--dashboard-accent);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section > footer {
+    margin-top: 0.15rem;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > section > footer [data-slot='button'] {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+}
+
+main:has(> header[aria-labelledby='dashboard-heading']) > p {
+    max-width: 62ch;
+    margin: 0 auto;
+    color: var(--pt-muted);
+    font-size: 0.82rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+}
+
+@media (max-width: 850px) {
+    main:has(> header[aria-labelledby='dashboard-heading']) {
+        padding: clamp(0.9rem, 2.5vw, 1.5rem);
     }
-    main:not([data-slot]):has(#pokemon-search)
-        > section[aria-label='Pokémon list']
-        > ul {
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > section > ul {
         grid-template-columns: 1fr;
     }
-    main:not([data-slot]):has([aria-label='Team members'])
-        section[aria-label='Team members']
-        > ul {
-        grid-template-columns: 1fr;
+}
+
+@media (max-width: 640px) {
+    main:has(> header[aria-labelledby='dashboard-heading']) {
+        gap: 1rem;
+        padding: 0.75rem;
     }
-    main:not([data-slot]):has(#new-team-name) article > ul {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > header {
+        gap: 0.65rem;
+        padding: 1rem;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > header::after {
+        display: none;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > header h1 {
+        font-size: clamp(1.75rem, 8vw, 2.4rem);
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > section {
+        gap: 0.85rem;
+        padding: 1rem;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > section > ul {
+        gap: 0.55rem;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > section > ul > li {
+        padding: 0.65rem 0.7rem;
+        font-size: 0.86rem;
+        line-height: 1.55;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > p {
+        padding-inline: 0.25rem;
+        font-size: 0.76rem;
+    }
+}
+
+@media (max-width: 360px) {
+    main:has(> header[aria-labelledby='dashboard-heading']) {
+        padding: 0.5rem;
+    }
+
+    main:has(> header[aria-labelledby='dashboard-heading']) > section {
+        padding: 0.85rem;
     }
 }

@@ -26,7 +26,7 @@ export default function Dashboard() {
                     className="flex flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-sm"
                 >
                     <h2 id="world-heading" className="text-xl font-semibold">
-                        The world
+                        THE WORLD
                     </h2>
                     <ul className="flex list-disc flex-col gap-2 pl-5 text-muted-foreground">
                         <li>
@@ -56,7 +56,7 @@ export default function Dashboard() {
                     className="flex flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-sm"
                 >
                     <h2 id="battling-heading" className="text-xl font-semibold">
-                        How battling works
+                        HOW BATTLING WORKS
                     </h2>
                     <ul className="flex list-disc flex-col gap-2 pl-5 text-muted-foreground">
                         <li>
@@ -88,7 +88,7 @@ export default function Dashboard() {
                     className="flex flex-col gap-3 rounded-xl bg-card p-6 text-card-foreground shadow-sm"
                 >
                     <h2 id="goal-heading" className="text-xl font-semibold">
-                        The trainer’s goal
+                        THE TRAINER'S GOAL
                     </h2>
                     <ul className="flex list-disc flex-col gap-2 pl-5 text-muted-foreground">
                         <li>
