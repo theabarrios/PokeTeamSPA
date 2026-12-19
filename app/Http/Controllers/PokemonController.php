@@ -19,7 +19,7 @@ class PokemonController extends Controller
                 $q->where('type_primary', $t)->orWhere('type_secondary', $t);
             }))
             ->orderBy('pokeapi_id')
-            ->paginate(12)
+            ->paginate(151)
             ->withQueryString();
 
         return Inertia::render('pokemon/index', [
