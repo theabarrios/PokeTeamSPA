@@ -1,21 +1,6 @@
 import { Head, Link, usePage } from '@inertiajs/react';
 import { Button } from '@/components/ui/button';
 
-const steps = [
-    {
-        title: 'Meet your partner',
-        text: 'Start with the three classic starters, each with a different type and a different style.',
-    },
-    {
-        title: 'Explore the Pokédex',
-        text: 'Search and filter live data from the PokéAPI to scout the Pokémon you want.',
-    },
-    {
-        title: 'Build your team',
-        text: 'Create teams of up to six, rename them, rearrange their members and delete the ones you outgrow.',
-    },
-];
-
 export default function Welcome() {
     const { auth } = usePage().props;
 
@@ -85,27 +70,6 @@ export default function Welcome() {
                             </Button>
                         )}
                     </p>
-                </section>
-
-                {/* HOW IT WORKS */}
-                <section aria-labelledby="journey-heading">
-                    <header className="mb-8 text-center">
-                        <h2 id="journey-heading" className="text-3xl font-bold">
-                            How the journey works
-                        </h2>
-                        <p className="mt-2 text-muted-foreground">Three chapters, from first pick to finished team.</p>
-                    </header>
-                    <ol className="grid gap-4 md:grid-cols-3">
-                        {steps.map((step, i) => (
-                            <li key={step.title}>
-                                <article className="flex h-full flex-col gap-2 rounded-xl border bg-card p-6 text-card-foreground shadow-sm">
-                                    <p className="text-sm font-medium text-primary">Chapter {i + 1}</p>
-                                    <h3 className="text-xl font-semibold">{step.title}</h3>
-                                    <p className="text-muted-foreground">{step.text}</p>
-                                </article>
-                            </li>
-                        ))}
-                    </ol>
                 </section>
             </main>
 

@@ -325,15 +325,6 @@ body:has(#intro-heading) #app > main {
         height: 2.5rem;
     }
 
-    & > section:last-child::before {
-        content: '';
-        display: block;
-        height: 28px;
-        margin-bottom: 8px;
-        background:
-            var(--pt-ball) center / 26px no-repeat,
-            radial-gradient(circle, var(--pt-ink) 1.5px, transparent 2px) 0 50% / 10px 6px repeat-x;
-    }
     & > section:last-child > header {
         margin-bottom: 0.7rem;
     }
@@ -518,7 +509,7 @@ body:has(#intro-heading) #app > footer {
     min-height: 0;
     height: calc(100% - 16px);
     margin: 8px;
-    overflow: hidden;
+    overflow: auto;
     background: transparent;
     border-radius: 0;
     box-shadow: none;
