@@ -24,14 +24,14 @@ const mainNavItems: NavItem[] = [
         icon: LayoutGrid,
     },
     {
-        title: 'Manage Teams',
-        href: teamsIndex(),
-        icon: Users,
-    },
-    {
         title: 'Pokédex',
         href: pokemonIndex(),
         icon: BookOpen,
+    },
+    {
+        title: 'Manage Teams',
+        href: teamsIndex(),
+        icon: Users,
     },
 ];
 
