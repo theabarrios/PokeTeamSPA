@@ -129,6 +129,7 @@ body {
     width: 100%;
     max-width: 1180px;
     height: min(860px, calc(100dvh - 2 * var(--pt-pad)));
+    min-height: 0;
     overflow: hidden;
     background: var(--background);
     border: 3px solid var(--pt-ink);
@@ -274,6 +275,8 @@ body:has(#intro-heading) #app > main {
     margin: 0;
     padding: 0 5%;
     gap: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
 
     & > section:first-child {
         display: grid;
@@ -415,6 +418,57 @@ body:has(#intro-heading) #app > footer {
         }
         & article > p:last-child {
             display: none;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        --pt-pad: 4px;
+        place-items: stretch;
+    }
+    #app {
+        height: calc(100dvh - 8px);
+        border-radius: 8px;
+    }
+    body:has(#intro-heading) #app > header {
+        padding-inline: 12px;
+    }
+    body:has(#intro-heading) #app > header > p {
+        font-size: 1rem;
+    }
+    body:has(#intro-heading) #app > main {
+        padding-inline: 12px;
+
+        & #intro-heading {
+            font-size: clamp(2rem, 12vw, 3rem);
+        }
+        & > section:last-child ol {
+            grid-template-columns: 1fr;
+        }
+    }
+}
+
+@media (max-width: 1024px) {
+    body {
+        --pt-pad: clamp(6px, 1.8vw, 18px);
+    }
+    #app {
+        border-width: 2px;
+        border-radius: 12px;
+        box-shadow: 0 4px 0 var(--pt-ink);
+    }
+}
+
+@media (min-width: 641px) and (max-width: 900px) {
+    main:not([data-slot]):has(#pokemon-search) {
+        & > section[aria-label='Pokémon list'] > ul {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    main:not([data-slot]):has([aria-label='Team members']) {
+        & section[aria-label='Team members'] > ul {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
         }
     }
 }
@@ -835,6 +889,27 @@ input:focus-visible {
 
 @media (prefers-reduced-motion: reduce) {
     * {
+        animation: none !important;
         transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+@media (max-width: 480px) {
+    [data-slot='sidebar-inset'] {
+        margin: 4px;
+    }
+    main:not([data-slot]):has(#pokemon-search)
+        > section[aria-label='Pokémon list']
+        > ul {
+        grid-template-columns: 1fr;
+    }
+    main:not([data-slot]):has([aria-label='Team members'])
+        section[aria-label='Team members']
+        > ul {
+        grid-template-columns: 1fr;
+    }
+    main:not([data-slot]):has(#new-team-name) article > ul {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
