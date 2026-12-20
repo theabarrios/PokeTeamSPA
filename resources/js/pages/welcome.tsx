@@ -57,8 +57,7 @@ export default function Welcome() {
                         Build your dream team
                     </h1>
                     <p className="mx-auto mt-6 max-w-2xl text-lg text-muted-foreground">
-                        Follow a trainer&apos;s journey from the first partner to the strongest Pokémon of all,
-                        and assemble teams of your own along the way.
+                        Get to know all about the world of Pokémon, their stats, and assemble teams of your own along the way.
                     </p>
                     <p className="mt-8 flex flex-wrap justify-center gap-3">
                         <Button size="lg" asChild>
